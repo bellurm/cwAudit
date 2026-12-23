@@ -1,0 +1,21 @@
+# Default-deny build context: never accidentally include logs, evidence, .git or credentials.
+**
+!secure_io.py
+!log_parser.py
+!anomaly_detector.py
+!audit_log.py
+!linux_audit.sh
+!docker_audit.py
+!report_generator.py
+!main.py
+!test_system.py
+!samples/
+!samples/ssh.log
+!samples/nginx.log
+!samples/api.jsonl
+!samples/docker/
+!samples/docker/hardened.json
+!samples/docker/misconfigured.json
+!policies/
+!policies/anomaly_policy.json
+!Dockerfile

@@ -1,0 +1,50 @@
+[
+  {
+    "Id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "Name": "/synthetic-hardened",
+    "Config": {
+      "User": "10001:10001"
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges:true"
+      ],
+      "ReadonlyRootfs": true,
+      "NetworkMode": "none",
+      "PidMode": "",
+      "IpcMode": "private",
+      "UTSMode": "",
+      "UsernsMode": "",
+      "CgroupnsMode": "private",
+      "Binds": null,
+      "Mounts": null,
+      "PortBindings": {},
+      "PublishAllPorts": false,
+      "Devices": [],
+      "DeviceRequests": null,
+      "DeviceCgroupRules": null,
+      "Memory": 134217728,
+      "NanoCpus": 500000000,
+      "CpuQuota": 0,
+      "CpuPeriod": 0,
+      "CpusetCpus": "",
+      "PidsLimit": 64,
+      "OomKillDisable": false
+    },
+    "State": {
+      "Running": false,
+      "Status": "created"
+    },
+    "AppArmorProfile": "docker-default",
+    "ProcessLabel": "",
+    "Mounts": [],
+    "NetworkSettings": {
+      "Ports": {}
+    }
+  }
+]

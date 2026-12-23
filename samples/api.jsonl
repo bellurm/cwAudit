@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-22T12:00:40Z","ip":"192.0.2.12","method":"TRACE","path":"/health","status":403,"hostname":"demo"}
+{"timestamp":"2026-12-22T12:00:41Z","ip":"192.0.2.30","method":"GET","path":"/health","status":200,"hostname":"demo"}

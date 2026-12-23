@@ -1,0 +1,46 @@
+# Demo uses only a prebuilt/local image. No service build or automatic image pull.
+# demo.sh supplies the private bind paths and non-root host UID/GID.
+x-hardened: &hardened
+  image: cwaudit:local
+  pull_policy: never
+  user: "${CWAUDIT_UID:?Run demo.sh}:${CWAUDIT_GID:?Run demo.sh}"
+  privileged: false
+  read_only: true
+  network_mode: none
+  ipc: private
+  cgroup: private
+  cap_drop:
+    - ALL
+  security_opt:
+    - "no-new-privileges:true"
+  pids_limit: 64
+  mem_limit: 256m
+  cpus: 1.0
+  tmpfs:
+    - /tmp:size=32m,mode=1777,noexec,nosuid,nodev
+  init: true
+  restart: "no"
+
+services:
+  # Harmless real container whose configuration is collected by the HOST.
+  # The intentionally insecure scenario exists only as a JSON fixture.
+  target:
+    <<: *hardened
+    entrypoint: ["python3", "-B", "-c"]
+    command: ["import time; time.sleep(3600)"]
+  auditor:
+    <<: *hardened
+    command: ["audit", "--demo", "--docker-inspect", "/input/live.json",
+              "--output-root", "/output", "--timeout", "240"]
+    volumes:
+      - type: bind
+        source: "${CWAUDIT_DEMO_INPUT:?Run demo.sh}"
+        target: /input
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CWAUDIT_DEMO_OUTPUT:?Run demo.sh}"
+        target: /output
+        bind:
+          create_host_path: false

@@ -1,0 +1,4 @@
+{
+  "blocked_networks": {"nginx": ["192.0.2.11/32"]},
+  "allowed_networks": {"ssh": ["192.0.2.0/24"]}
+}

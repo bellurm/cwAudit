@@ -1,0 +1,780 @@
+NOT: Bu testler sanal bir Kali Linux içerisinde gerçekleştirilmiş olup testler sonrasında güvenlik adına sanal makine yok edilmiştir.
+NOT: Gizlilik amacıyla test kayıtlarındaki proje adı ve ilgili dosya/dizin isimleri anonimleştirilmiştir. Orijinal test sonuçları değiştirilmemiştir.
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ chmod -R go-w .
+
+bash -n linux_audit.sh demo.sh
+python3 -m py_compile *.py
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ sudo bash linux_audit.sh
+[sudo] password for cyberworm: 
+status  check_id        evidence        recommendation
+WARN    ssh.permitrootlogin     permitrootlogin=prohibit-password; expected=no  Review the SSH access policy before changing it.
+WARN    ssh.passwordauthentication      passwordauthentication=yes; expected=no Review the SSH access policy before changing it.
+PASS    ssh.kbdinteractiveauthentication        kbdinteractiveauthentication=no Matches the selected baseline.
+PASS    ssh.permitemptypasswords        permitemptypasswords=no Matches the selected baseline.
+PASS    ssh.pubkeyauthentication        pubkeyauthentication=yes        Matches the selected baseline.
+WARN    ssh.x11forwarding       x11forwarding=yes; expected=no  Review the SSH access policy before changing it.
+UNKNOWN ssh.context     Global effective configuration only     Review per-connection Match rules and running daemon overrides.
+PASS    network.listeners       No listening TCP/UDP sockets found      Only the inspected network namespace was checked.
+UNKNOWN network.scope   Only local socket inventory inspected   External reachability and other namespaces are not verified.
+UNKNOWN firewall.ufw    ufw is not available    Check the installed tools.
+WARN    firewall.nft.policy     Empty nftables ruleset  No nftables rules found; review other firewall backends.
+WARN    firewall.iptables.policy        -P INPUT ACCEPT Review preceding rules.
+WARN    firewall.ip6tables.policy       -P INPUT ACCEPT Review preceding rules.
+UNKNOWN firewall.scope  Policy and candidate allow rules inspected      Rule ordering, custom chains, forwarding and complete effective reachability need review.
+PASS    root.uid0       root (UID 0)    Matches the configured account policy.
+UNKNOWN root.scope      Local UID 0 accounts only       Review sudo privileges and external identities separately.
+PASS    root.file       /etc/passwd uid=0 gid=0 mode=644        Selected owner, group and mode checks pass; ACLs not evaluated.
+PASS    root.file       /etc/group uid=0 gid=0 mode=644 Selected owner, group and mode checks pass; ACLs not evaluated.
+PASS    root.file       /etc/shadow uid=0 gid=42 mode=640       Selected owner, group and mode checks pass; ACLs not evaluated.
+PASS    root.file       /etc/gshadow uid=0 gid=42 mode=640      Selected owner, group and mode checks pass; ACLs not evaluated.
+PASS    root.file       /etc/sudoers uid=0 gid=0 mode=440       Selected owner, group and mode checks pass; ACLs not evaluated.
+PASS    root.file       /etc/ssh/sshd_config uid=0 gid=0 mode=644       Selected owner, group and mode checks pass; ACLs not evaluated.
+UNKNOWN suid.policy     No approved-path list supplied  Provide --suid-allowlist to assess authorization.
+UNKNOWN suid.file       /usr/lib/mysql/plugin/auth_pam_tool_dir/auth_pam_tool uid=0 mode=4755 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/lib/xorg/Xorg.wrap uid=0 mode=6755 (authorization unverified)      Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/lib/openssh/ssh-keysign uid=0 mode=4755 (authorization unverified) Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/lib/dbus-1.0/dbus-daemon-launch-helper uid=0 mode=4754 (authorization unverified)  Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/lib/chromium/chrome-sandbox uid=0 mode=4755 (authorization unverified)     Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/share/code/chrome-sandbox uid=0 mode=4755 (authorization unverified)       Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/sbin/pppd uid=0 mode=4754 (authorization unverified)       Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/sbin/unix_chkpwd uid=0 mode=2755 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/sbin/mount.nfs uid=0 mode=4755 (authorization unverified)  Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/sbin/mount.cifs uid=0 mode=4755 (authorization unverified) Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_nxp_kw41z uid=0 mode=4754 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_linux_bluetooth uid=0 mode=4754 (authorization unverified)  Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/rsh-redone-rsh uid=0 mode=4755 (authorization unverified)      Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/pkexec uid=0 mode=4755 (authorization unverified)      Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/rsh-redone-rlogin uid=0 mode=4755 (authorization unverified)   Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/su uid=0 mode=4755 (authorization unverified)  Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_hak5_wifi_coconut uid=0 mode=4754 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_ubertooth_one uid=0 mode=4754 (authorization unverified)    Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/gpasswd uid=0 mode=4755 (authorization unverified)     Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_ti_cc_2531 uid=0 mode=4754 (authorization unverified)       Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/dotlockfile uid=0 mode=2755 (authorization unverified) Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/ssh-agent uid=0 mode=2755 (authorization unverified)   Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/plocate uid=0 mode=2755 (authorization unverified)     Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/umount uid=0 mode=4755 (authorization unverified)      Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/ntfs-3g uid=0 mode=4755 (authorization unverified)     Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/chfn uid=0 mode=4755 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/chsh uid=0 mode=4755 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_nrf_mousejack uid=0 mode=4754 (authorization unverified)    Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_rz_killerbee uid=0 mode=4754 (authorization unverified)     Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/crontab uid=0 mode=2755 (authorization unverified)     Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/mount uid=0 mode=4755 (authorization unverified)       Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_nrf_52840 uid=0 mode=4754 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_ti_cc_2540 uid=0 mode=4754 (authorization unverified)       Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/fusermount3 uid=0 mode=4755 (authorization unverified) Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_nrf_51822 uid=0 mode=4754 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/kismet_cap_linux_wifi uid=0 mode=4754 (authorization unverified)       Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/newgrp uid=0 mode=4755 (authorization unverified)      Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/sudo uid=0 mode=4755 (authorization unverified)        Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/passwd uid=0 mode=4755 (authorization unverified)      Review inventory and provide an approved-path list.
+UNKNOWN suid.file       /usr/bin/chage uid=0 mode=2755 (authorization unverified)       Review inventory and provide an approved-path list.
+PASS    suid.scope      40 file(s) inventoried under /  Only this filesystem scanned; inspect other mounts separately.
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ python3 test_system.py parser anomaly secure-io audit docker linux report integration compose                                                                                                                                           
+test_api_duplicate_keys (__main__.ParserTests.test_api_duplicate_keys) ... ok
+test_api_validation (__main__.ParserTests.test_api_validation) ... ok
+test_identity_and_host_conflict (__main__.ParserTests.test_identity_and_host_conflict) ... ok
+test_nginx_query_privacy (__main__.ParserTests.test_nginx_query_privacy) ... ok
+test_ssh_iso_and_legacy (__main__.ParserTests.test_ssh_iso_and_legacy) ... ok
+test_unrelated_syslog_ignored (__main__.ParserTests.test_unrelated_syslog_ignored) ... ok
+test_blocked_network_priority (__main__.AnomalyTests.test_blocked_network_priority) ... ok
+test_brute_force_and_slow_window (__main__.AnomalyTests.test_brute_force_and_slow_window) ... ok
+test_changed_event_id_rejected (__main__.AnomalyTests.test_changed_event_id_rejected) ... ok
+test_duplicate_and_host_isolation (__main__.AnomalyTests.test_duplicate_and_host_isolation) ... ok
+test_http_indicators (__main__.AnomalyTests.test_http_indicators) ... ok
+test_independent_success_episodes (__main__.AnomalyTests.test_independent_success_episodes) ... ok
+test_invalid_policy (__main__.AnomalyTests.test_invalid_policy) ... ok
+test_normal_traffic (__main__.AnomalyTests.test_normal_traffic) ... ok
+test_interrupted_write_is_not_sealed_success (__main__.SecureIOTests.test_interrupted_write_is_not_sealed_success) ... ok
+test_policy_rejects_writable_file (__main__.SecureIOTests.test_policy_rejects_writable_file) ... ok
+test_private_output_and_exclusive_creation (__main__.SecureIOTests.test_private_output_and_exclusive_creation) ... ok
+test_strict_json (__main__.SecureIOTests.test_strict_json) ... ok
+test_symlink_refusal (__main__.SecureIOTests.test_symlink_refusal) ... ok
+test_deleted_tail_and_reordered (__main__.AuditTests.test_deleted_tail_and_reordered) ... ok
+test_empty_snapshot_and_missing_reference (__main__.AuditTests.test_empty_snapshot_and_missing_reference) ... ok
+test_existing_output_not_overwritten (__main__.AuditTests.test_existing_output_not_overwritten) ... ok
+test_integrity_and_count (__main__.AuditTests.test_integrity_and_count) ... ok
+test_modified_payload (__main__.AuditTests.test_modified_payload) ... ok
+test_recomputed_chain_rejected_by_original_checkpoint (__main__.AuditTests.test_recomputed_chain_rejected_by_original_checkpoint) ... ok
+test_ancestor_sensitive_bind_mount (__main__.DockerTests.test_ancestor_sensitive_bind_mount) ... ok
+test_bad_entry_does_not_discard_good_inspect (__main__.DockerTests.test_bad_entry_does_not_discard_good_inspect) ... ok
+test_hardened_fixture (__main__.DockerTests.test_hardened_fixture) ... ok
+test_invalid_snapshot_and_remote_path (__main__.DockerTests.test_invalid_snapshot_and_remote_path) ... ok
+test_local_collection_uses_read_only_inspect (__main__.DockerTests.test_local_collection_uses_read_only_inspect) ... ok
+test_misconfigured_fixture (__main__.DockerTests.test_misconfigured_fixture) ... ok
+test_missing_metadata_is_unknown (__main__.DockerTests.test_missing_metadata_is_unknown) ... ok
+test_sanitization_and_partial_collection (__main__.DockerTests.test_sanitization_and_partial_collection) ... ok
+test_bash_syntax (__main__.LinuxTests.test_bash_syntax) ... ok
+test_live_read_only_audit_and_suid_inventory (__main__.LinuxTests.test_live_read_only_audit_and_suid_inventory) ... ok
+test_suid_policy_symlink_rejected (__main__.LinuxTests.test_suid_policy_symlink_rejected) ... ok
+test_tsv_partial_lines_visible (__main__.LinuxTests.test_tsv_partial_lines_visible) ... ok
+test_failure_is_not_operational_failure (__main__.ReportTests.test_failure_is_not_operational_failure) ... ok
+test_json_markdown_consistency (__main__.ReportTests.test_json_markdown_consistency) ... ok
+test_report_no_overwrite (__main__.ReportTests.test_report_no_overwrite) ... ok
+test_docker_invalid_input_does_not_mask_log_audit (__main__.IntegrationTests.test_docker_invalid_input_does_not_mask_log_audit) ... ok
+test_duplicates_retained_but_not_double_counted (__main__.IntegrationTests.test_duplicates_retained_but_not_double_counted) ... ok
+test_findings_exit_code_is_optional (__main__.IntegrationTests.test_findings_exit_code_is_optional) ... ok
+test_full_demo_pipeline (__main__.IntegrationTests.test_full_demo_pipeline) ... ok
+test_invalid_policy_blocks_chain (__main__.IntegrationTests.test_invalid_policy_blocks_chain) ... ok
+test_manifest_preserves_host_and_capture (__main__.IntegrationTests.test_manifest_preserves_host_and_capture) ... ok
+test_parser_failure_preserves_partial_and_blocks_chain (__main__.IntegrationTests.test_parser_failure_preserves_partial_and_blocks_chain) ... ok
+test_stdin_supported (__main__.IntegrationTests.test_stdin_supported) ... ok
+test_static_compose_policy (__main__.ComposeTests.test_static_compose_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 2.534s
+
+OK
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ TEST_DIR=$(mktemp -d "$PWD/cwaudit-test.XXXXXX")                                                                                                                                                                                            
+
+python3 main.py audit --demo --output-root "$TEST_DIR"
+RUN_DIR=/home/cyberworm/Desktop/cwaudit/cwaudit-test.n94xIG/run-vgz5oupk
+STATUS=completed_with_limitations Audit=VALID Findings=109 Anomalies=7
+JSON=/home/cyberworm/Desktop/cwaudit/cwaudit-test.n94xIG/run-vgz5oupk/security_report.json
+Markdown=/home/cyberworm/Desktop/cwaudit/cwaudit-test.n94xIG/run-vgz5oupk/security_report.md
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ RUN_DIR=$(find "$TEST_DIR" -maxdepth 1 -type d -name 'run-*' -print -quit)                                                                                                                                                              
+
+cat "$RUN_DIR/security_report.md"
+# Security audit report
+
+**Run:** run-vgz5oupk
+**Status:** completed\_with\_limitations
+**Mode:** demo
+**Started (UTC):** 2026-12-22T16:43:20.243787Z
+**Report prepared (UTC):** 2026-12-22T16:43:21.867177Z
+**Audit target:** kali
+
+> This report describes a read-only, point-in-time assessment. A completed run is not a guarantee of security.
+> PASS applies only to the stated criterion. UNKNOWN is not PASS.
+
+> DEMO: this report contains deliberately insecure synthetic fixtures. Fixture failures are not live host findings.
+
+## 1. Executive summary
+
+| Scope | PASS | WARN | FAIL | UNKNOWN |
+| --- | ---: | ---: | ---: | ---: |
+| docker | 24 | 10 | 11 | 6 |
+| linux | 8 | 0 | 0 | 50 |
+| **Total** | 32 | 10 | 11 | 56 |
+
+- Normalized events retained in per-input evidence: 14
+- Ignored/skipped log lines: 0
+- Reported parser errors: 0
+- Anomaly findings: 7
+- Audit integrity: **VALID**
+
+### Breakdown by evidence origin
+
+Synthetic fixtures and actual collected configuration are distinct evidence sources.
+
+| Origin | PASS | WARN | FAIL | UNKNOWN |
+| --- | ---: | ---: | ---: | ---: |
+| local Bash audit | 8 | 0 | 0 | 50 |
+| synthetic fixture: hardened.json | 21 | 0 | 0 | 4 |
+| synthetic fixture: misconfigured.json | 3 | 10 | 11 | 2 |
+
+| Anomaly severity | Count |
+| --- | ---: |
+| critical | 0 |
+| high | 1 |
+| medium | 5 |
+| low | 1 |
+| info | 0 |
+
+### Priority findings
+
+FAIL indicates a failed selected security criterion; WARN indicates a review item. UNKNOWN indicates missing evidence, permissions or an unverified scope.
+
+| Result | Scope / check | Origin | Evidence | Recommended action |
+| --- | --- | --- | --- | --- |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.privileged | synthetic fixture: misconfigured.json | Privileged=true | Avoid privileged containers. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.user | synthetic fixture: misconfigured.json | Configured default/root UID | Run under an explicit non-root UID. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.cap\_add | synthetic fixture: misconfigured.json | Explicit additions: SYS\_ADMIN | Grant only capabilities required by the workload. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.seccomp | synthetic fixture: misconfigured.json | Seccomp explicitly unconfined | Use Docker's default or a reviewed profile. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.apparmor | synthetic fixture: misconfigured.json | AppArmor unconfined | Use a reviewed confinement profile. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.network\_namespace | synthetic fixture: misconfigured.json | NetworkMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.pid\_namespace | synthetic fixture: misconfigured.json | PidMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.ipc\_namespace | synthetic fixture: misconfigured.json | IpcMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.uts\_namespace | synthetic fixture: misconfigured.json | UTSMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.cgroup\_namespace | synthetic fixture: misconfigured.json | CgroupnsMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.mount\_sensitive | synthetic fixture: misconfigured.json | bind: /var/run/docker.sock -&gt; /var/run/docker.sock \(ro\) | Remove or isolate sensitive host mounts; read-only does not neutralize a control socket. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.rootfs | synthetic fixture: misconfigured.json | ReadonlyRootfs=false | Prefer a read-only root filesystem. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.cap\_drop | synthetic fixture: misconfigured.json | Default capability set not fully dropped | Prefer cap\_drop: \[ALL\]; review explicit additions independently. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.no\_new\_privileges | synthetic fixture: misconfigured.json | Not explicitly enabled or conflicting options | Enable no-new-privileges unless the workload has a justified exception. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.user\_namespace | synthetic fixture: misconfigured.json | Host user namespace requested | Review daemon rootless/userns-remap configuration and actual UID mapping. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.publish\_all | synthetic fixture: misconfigured.json | PublishAllPorts=true | Publish only explicitly required ports. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.published\_port | synthetic fixture: misconfigured.json | 0.0.0.0:8080 -&gt; 8080/tcp | Offline baseline publishes no ports; review host binding and firewall. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.memory\_limit | synthetic fixture: misconfigured.json | Memory=0 | Set a workload-appropriate finite resource limit. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.pids\_limit | synthetic fixture: misconfigured.json | PidsLimit=0 | Set a workload-appropriate finite resource limit. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.cpu\_limit | synthetic fixture: misconfigured.json | No finite CPU quota in inspected fields | Set an appropriate CPU limit. |
+| WARN | docker: synthetic-misconfigured \[bbbbbbbbbbbb\] / docker.oom\_kill | synthetic fixture: misconfigured.json | OomKillDisable=true | Avoid disabling OOM protection. |
+
+## 2. Execution and coverage
+
+| Stage | Status | Detail | Evidence files |
+| --- | --- | --- | --- |
+| linux | limited | 58 findings; exit 0 | evidence/linux\_audit.tsv, diagnostics/linux.txt |
+| docker:001 | limited | 1 containers; 0 collection errors; synthetic fixture: hardened.json | evidence/docker\_001.json |
+| docker:002 | limited | 1 containers; 0 collection errors; synthetic fixture: misconfigured.json | evidence/docker\_002.json |
+| parse:001:ssh | ok | Validated 10 events; ignored 0 lines | evidence/events\_001\_ssh.jsonl, diagnostics/parse\_001.txt |
+| parse:002:nginx | ok | Validated 2 events; ignored 0 lines | evidence/events\_002\_nginx.jsonl, diagnostics/parse\_002.txt |
+| parse:003:api | ok | Validated 2 events; ignored 0 lines | evidence/events\_003\_api.jsonl, diagnostics/parse\_003.txt |
+| merge | ok | 14 records retained without deduplication | evidence/events.jsonl |
+| anomaly | ok | 7 findings; 14 input events; 0 duplicate IDs excluded from detection | evidence/policy.json, evidence/policy\_effective.json, evidence/anomalies.jsonl, diagnostics/anomaly.txt |
+| audit\_create | ok | 21 normal and anomaly records chained | evidence/audit.jsonl, references/checkpoint.json |
+| audit\_verify | ok | Verified 21 records against checkpoint | evidence/audit.jsonl, references/checkpoint.json |
+
+### Log input inventory
+
+| Source | Input / capture | Parsed | Skipped | Errors | State |
+| --- | --- | ---: | ---: | ---: | --- |
+| ssh | /home/cyberworm/Desktop/cwaudit/samples/ssh.log / demo-ssh | 10 | 0 | 0 | ok |
+| nginx | /home/cyberworm/Desktop/cwaudit/samples/nginx.log / demo-nginx | 2 | 0 | 0 | ok |
+| api | /home/cyberworm/Desktop/cwaudit/samples/api.jsonl / demo-api | 2 | 0 | 0 | ok |
+
+## 3. All system and container findings
+
+Every finding is preserved in the JSON and in the following tables, including PASS and UNKNOWN.
+
+### docker
+
+#### synthetic-hardened \[aaaaaaaaaaaa\]
+Evidence origin: synthetic fixture: hardened.json
+
+| Result | Check | Evidence | Recommendation |
+| --- | --- | --- | --- |
+| UNKNOWN | docker.scope | Inspect configuration snapshot; State.Running=False | Configuration only; effective process identity, kernel enforcement and reachability are not proven. |
+| PASS | docker.privileged | Privileged=false | Avoid privileged containers. |
+| PASS | docker.rootfs | ReadonlyRootfs=true | Prefer a read-only root filesystem. |
+| PASS | docker.user | Configured numeric UID 10001 | Verify the effective process UID separately. |
+| PASS | docker.cap\_add | Explicit additions: none | Grant only capabilities required by the workload. |
+| PASS | docker.cap\_drop | ALL explicitly dropped | Prefer cap\_drop: \[ALL\]; review explicit additions independently. |
+| PASS | docker.no\_new\_privileges | Explicitly enabled in configuration | Enable no-new-privileges unless the workload has a justified exception. |
+| UNKNOWN | docker.seccomp | No unconfined override observed; engine default/enforcement not verified | Verify the effective seccomp profile on the host. |
+| UNKNOWN | docker.selinux | SELinux label not reported | Verify the applicable host LSM and enforcement. |
+| PASS | docker.apparmor | Profile reported: docker-default | Verify host profile enforcement separately. |
+| PASS | docker.network\_namespace | NetworkMode=none | Use an isolated namespace; offline demo requires network\_mode: none. |
+| PASS | docker.pid\_namespace | PidMode=default | Use an isolated namespace; offline demo requires network\_mode: none. |
+| PASS | docker.ipc\_namespace | IpcMode=private | Use an isolated namespace; offline demo requires network\_mode: none. |
+| PASS | docker.uts\_namespace | UTSMode=default | Use an isolated namespace; offline demo requires network\_mode: none. |
+| PASS | docker.cgroup\_namespace | CgroupnsMode=private | Use an isolated namespace; offline demo requires network\_mode: none. |
+| UNKNOWN | docker.user\_namespace | Default or configured user namespace; UID mappings not verified | Review daemon rootless/userns-remap configuration and actual UID mapping. |
+| PASS | docker.mounts | No resolved mounts reported | Verify configuration at container creation/runtime. |
+| PASS | docker.ports | No configured/observed published ports in inspected fields | Does not prove lack of reachability via other network modes. |
+| PASS | docker.devices | Devices: 0 configured | Review host-device access and workload requirements. |
+| PASS | docker.devicerequests | DeviceRequests: 0 configured | Review host-device access and workload requirements. |
+| PASS | docker.device\_cgroup\_rules | 0 explicit device rules | Avoid broad device permissions. |
+| PASS | docker.memory\_limit | Memory=134217728 | Set a workload-appropriate finite resource limit. |
+| PASS | docker.pids\_limit | PidsLimit=64 | Set a workload-appropriate finite resource limit. |
+| PASS | docker.cpu\_limit | NanoCpus=500000000, CpuQuota=0 | Review effective CPU quota. |
+| PASS | docker.oom\_kill | OomKillDisable=false | Avoid disabling OOM protection. |
+
+#### synthetic-misconfigured \[bbbbbbbbbbbb\]
+Evidence origin: synthetic fixture: misconfigured.json
+
+| Result | Check | Evidence | Recommendation |
+| --- | --- | --- | --- |
+| UNKNOWN | docker.scope | Inspect configuration snapshot; State.Running=False | Configuration only; effective process identity, kernel enforcement and reachability are not proven. |
+| FAIL | docker.privileged | Privileged=true | Avoid privileged containers. |
+| WARN | docker.rootfs | ReadonlyRootfs=false | Prefer a read-only root filesystem. |
+| FAIL | docker.user | Configured default/root UID | Run under an explicit non-root UID. |
+| FAIL | docker.cap\_add | Explicit additions: SYS\_ADMIN | Grant only capabilities required by the workload. |
+| WARN | docker.cap\_drop | Default capability set not fully dropped | Prefer cap\_drop: \[ALL\]; review explicit additions independently. |
+| WARN | docker.no\_new\_privileges | Not explicitly enabled or conflicting options | Enable no-new-privileges unless the workload has a justified exception. |
+| FAIL | docker.seccomp | Seccomp explicitly unconfined | Use Docker's default or a reviewed profile. |
+| UNKNOWN | docker.selinux | SELinux label not reported | Verify the applicable host LSM and enforcement. |
+| FAIL | docker.apparmor | AppArmor unconfined | Use a reviewed confinement profile. |
+| FAIL | docker.network\_namespace | NetworkMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker.pid\_namespace | PidMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker.ipc\_namespace | IpcMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker.uts\_namespace | UTSMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| FAIL | docker.cgroup\_namespace | CgroupnsMode=host | Use an isolated namespace; offline demo requires network\_mode: none. |
+| WARN | docker.user\_namespace | Host user namespace requested | Review daemon rootless/userns-remap configuration and actual UID mapping. |
+| FAIL | docker.mount\_sensitive | bind: /var/run/docker.sock -&gt; /var/run/docker.sock \(ro\) | Remove or isolate sensitive host mounts; read-only does not neutralize a control socket. |
+| WARN | docker.publish\_all | PublishAllPorts=true | Publish only explicitly required ports. |
+| WARN | docker.published\_port | 0.0.0.0:8080 -&gt; 8080/tcp | Offline baseline publishes no ports; review host binding and firewall. |
+| PASS | docker.devices | Devices: 0 configured | Review host-device access and workload requirements. |
+| PASS | docker.devicerequests | DeviceRequests: 0 configured | Review host-device access and workload requirements. |
+| PASS | docker.device\_cgroup\_rules | 0 explicit device rules | Avoid broad device permissions. |
+| WARN | docker.memory\_limit | Memory=0 | Set a workload-appropriate finite resource limit. |
+| WARN | docker.pids\_limit | PidsLimit=0 | Set a workload-appropriate finite resource limit. |
+| WARN | docker.cpu\_limit | No finite CPU quota in inspected fields | Set an appropriate CPU limit. |
+| WARN | docker.oom\_kill | OomKillDisable=true | Avoid disabling OOM protection. |
+
+### linux
+
+#### kali
+Evidence origin: local Bash audit
+
+| Result | Check | Evidence | Recommendation |
+| --- | --- | --- | --- |
+| UNKNOWN | audit.privileges | Running without root | Some checks may be incomplete. |
+| UNKNOWN | ssh.config | Exit 1: sshd: no hostkeys available -- exiting.  | Check permissions and command availability. |
+| PASS | network.listeners | No listening TCP/UDP sockets found | Only the inspected network namespace was checked. |
+| UNKNOWN | network.scope | Only local socket inventory inspected | External reachability and other namespaces are not verified. |
+| UNKNOWN | firewall.ufw | ufw is not available | Check the installed tools. |
+| UNKNOWN | firewall.nft | Exit 1: netlink: Error: cache initialization failed: Operation not permitted Error: Operation not permitted \(perhaps you must be root?\) | Check permissions and command availability. |
+| UNKNOWN | firewall.iptables | Exit 4: iptables v1.8.13 \(nf\_tables\): Could not fetch rule set generation id: Permission denied \(you must be root\) | Check permissions and command availability. |
+| UNKNOWN | firewall.ip6tables | Exit 4: ip6tables v1.8.13 \(nf\_tables\): Could not fetch rule set generation id: Permission denied \(you must be root\) | Check permissions and command availability. |
+| UNKNOWN | firewall.scope | Policy and candidate allow rules inspected | Rule ordering, custom chains, forwarding and complete effective reachability need review. |
+| PASS | root.uid0 | root \(UID 0\) | Matches the configured account policy. |
+| UNKNOWN | root.scope | Local UID 0 accounts only | Review sudo privileges and external identities separately. |
+| PASS | root.file | /etc/passwd uid=0 gid=0 mode=644 | Selected owner, group and mode checks pass; ACLs not evaluated. |
+| PASS | root.file | /etc/group uid=0 gid=0 mode=644 | Selected owner, group and mode checks pass; ACLs not evaluated. |
+| PASS | root.file | /etc/shadow uid=0 gid=42 mode=640 | Selected owner, group and mode checks pass; ACLs not evaluated. |
+| PASS | root.file | /etc/gshadow uid=0 gid=42 mode=640 | Selected owner, group and mode checks pass; ACLs not evaluated. |
+| PASS | root.file | /etc/sudoers uid=0 gid=0 mode=440 | Selected owner, group and mode checks pass; ACLs not evaluated. |
+| PASS | root.file | /etc/ssh/sshd\_config uid=0 gid=0 mode=644 | Selected owner, group and mode checks pass; ACLs not evaluated. |
+| UNKNOWN | suid.policy | No approved-path list supplied | Provide --suid-allowlist to assess authorization. |
+| UNKNOWN | suid.file | /usr/lib/xorg/Xorg.wrap uid=0 mode=6755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/lib/openssh/ssh-keysign uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/lib/dbus-1.0/dbus-daemon-launch-helper uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/lib/chromium/chrome-sandbox uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/share/code/chrome-sandbox uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/sbin/pppd uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/sbin/unix\_chkpwd uid=0 mode=2755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/sbin/mount.nfs uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/sbin/mount.cifs uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_nxp\_kw41z uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_linux\_bluetooth uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/rsh-redone-rsh uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/pkexec uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/rsh-redone-rlogin uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/su uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_hak5\_wifi\_coconut uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_ubertooth\_one uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/gpasswd uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_ti\_cc\_2531 uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/dotlockfile uid=0 mode=2755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/ssh-agent uid=0 mode=2755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/plocate uid=0 mode=2755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/umount uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/ntfs-3g uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/chfn uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/chsh uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_nrf\_mousejack uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_rz\_killerbee uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/crontab uid=0 mode=2755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/mount uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_nrf\_52840 uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_ti\_cc\_2540 uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/fusermount3 uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_nrf\_51822 uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/kismet\_cap\_linux\_wifi uid=0 mode=4754 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/newgrp uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/sudo uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/passwd uid=0 mode=4755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.file | /usr/bin/chage uid=0 mode=2755 \(authorization unverified\) | Review inventory and provide an approved-path list. |
+| UNKNOWN | suid.scope | Incomplete scan; exit=1; files=39 | Review privileges and scan timeout. |
+
+## 4. Access anomalies
+
+Anomalies are probabilistic indicators, not proof of compromise. Times are UTC. IP addresses and usernames are recorded claims, not proof of identity.
+
+| Rule | Count |
+| --- | ---: |
+| http\_sensitive\_path\_request | 1 |
+| http\_watched\_method | 1 |
+| ip\_policy\_violation | 1 |
+| ssh\_account\_targeted | 1 |
+| ssh\_brute\_force\_suspected | 2 |
+| ssh\_success\_after\_failures | 1 |
+
+### Anomaly 1: ssh\_brute\_force\_suspected
+
+- Severity: **medium**
+- Timestamp / source: 2026-12-22T12:00:20Z / ssh
+- Host / capture / line: demo / demo-ssh / 3
+- Client IP / username: 192.0.2.10 / alice
+- Trigger event ID: 9e2797dc3e3e00184a00183fcfa6cbd195f077a99ef5290418094cd3ac570764
+- Finding event ID: f49e47558a8a6e71da2e8535b5d782269a31bc2d0bb2f94d7322e1ea0adeabf6
+- Group: \["192.0.2.10"\]
+
+| Evidence field | Value |
+| --- | --- |
+| count | 3 |
+| threshold | 3 |
+| window\_seconds | 60 |
+| distinct | False |
+| matched\_windows | \[\{"count": 3, "distinct": false, "threshold": 3, "window\_seconds": 60\}\] |
+| trigger.event\_type | ssh\_auth\_failure |
+| trigger.auth\_method | password |
+
+### Anomaly 2: ssh\_success\_after\_failures
+
+- Severity: **high**
+- Timestamp / source: 2026-12-22T12:00:30Z / ssh
+- Host / capture / line: demo / demo-ssh / 4
+- Client IP / username: 192.0.2.10 / alice
+- Trigger event ID: 23b8f7698a9e92dbfb62f81b9991714502c030a85027941e330a6602bedb96ed
+- Finding event ID: 1cdaf2a3ce145f177e5cf7ac69ad31785baf0c4ee719b41c7495d4992e5774fb
+- Group: \["192.0.2.10", "alice"\]
+
+| Evidence field | Value |
+| --- | --- |
+| count | 3 |
+| threshold | 3 |
+| window\_seconds | 60 |
+| distinct | False |
+| matched\_windows | \[\{"count": 3, "distinct": false, "threshold": 3, "window\_seconds": 60\}, \{"count": 3, "distinct": false, "threshold": 3, "window\_seconds": 1800\}\] |
+| previous\_failures | 3 |
+| trigger.event\_type | ssh\_auth\_success |
+| trigger.auth\_method | publickey |
+
+### Anomaly 3: ip\_policy\_violation
+
+- Severity: **medium**
+- Timestamp / source: 2026-12-22T12:00:35Z / nginx
+- Host / capture / line: demo / demo-nginx / 1
+- Client IP / username: 192.0.2.11 / -
+- Trigger event ID: d29bb7726b5a5fc43680466cf234071100e511e017cf469c0e112087cd5c33da
+- Finding event ID: dc7f61c9942ac463442ed1d100f2a09848e9f8c81a48919df21e54f791838d40
+- Group: \["nginx", "192.0.2.11", "blocked\_network", "attempt\_or\_other"\]
+
+| Evidence field | Value |
+| --- | --- |
+| reason | blocked\_network |
+| outcome | attempt\_or\_other |
+| status | 404 |
+| access\_event | http\_request |
+| trigger.event\_type | http\_request |
+| trigger.method | GET |
+| trigger.path | /.env |
+| trigger.status | 404 |
+
+### Anomaly 4: http\_sensitive\_path\_request
+
+- Severity: **medium**
+- Timestamp / source: 2026-12-22T12:00:35Z / nginx
+- Host / capture / line: demo / demo-nginx / 1
+- Client IP / username: 192.0.2.11 / -
+- Trigger event ID: d29bb7726b5a5fc43680466cf234071100e511e017cf469c0e112087cd5c33da
+- Finding event ID: 1b619dbf2fd98227b81c0ff86f212115a333da28000bc4db778e62145566d6a8
+- Group: \["nginx", "192.0.2.11", "/.env"\]
+
+| Evidence field | Value |
+| --- | --- |
+| path | /.env |
+| status | 404 |
+| trigger.event\_type | http\_request |
+| trigger.method | GET |
+| trigger.path | /.env |
+| trigger.status | 404 |
+
+### Anomaly 5: http\_watched\_method
+
+- Severity: **low**
+- Timestamp / source: 2026-12-22T12:00:40Z / api
+- Host / capture / line: demo / demo-api / 1
+- Client IP / username: 192.0.2.12 / -
+- Trigger event ID: 618a5722b0d9025f803447ad8c555ed9d25fabb308056d1e3e0c244866888e50
+- Finding event ID: baf616094710e7f8d1614bfbee445b38b48b32912790b3abf0a20b7b93b0c740
+- Group: \["api", "192.0.2.12", "TRACE"\]
+
+| Evidence field | Value |
+| --- | --- |
+| method | TRACE |
+| path | /health |
+| status | 403 |
+| trigger.event\_type | http\_request |
+| trigger.method | TRACE |
+| trigger.path | /health |
+| trigger.status | 403 |
+
+### Anomaly 6: ssh\_brute\_force\_suspected
+
+- Severity: **medium**
+- Timestamp / source: 2026-12-22T13:12:00Z / ssh
+- Host / capture / line: demo / demo-ssh / 10
+- Client IP / username: 192.0.2.20 / bob
+- Trigger event ID: 3a2536983ae57d954d465e4a45fd7f396c651fba6e4c4268658d9ea1d6ba9e5f
+- Finding event ID: fd563359f556589489a2a775e2f48cbf850e6bc462e09a5cdb25a664c0fe3bdd
+- Group: \["192.0.2.20"\]
+
+| Evidence field | Value |
+| --- | --- |
+| count | 5 |
+| threshold | 5 |
+| window\_seconds | 1800 |
+| distinct | False |
+| matched\_windows | \[\{"count": 5, "distinct": false, "threshold": 5, "window\_seconds": 1800\}\] |
+| trigger.event\_type | ssh\_auth\_failure |
+| trigger.auth\_method | password |
+
+### Anomaly 7: ssh\_account\_targeted
+
+- Severity: **medium**
+- Timestamp / source: 2026-12-22T13:12:00Z / ssh
+- Host / capture / line: demo / demo-ssh / 10
+- Client IP / username: 192.0.2.20 / bob
+- Trigger event ID: 3a2536983ae57d954d465e4a45fd7f396c651fba6e4c4268658d9ea1d6ba9e5f
+- Finding event ID: 6439595b3cd08944222699a649ba324e68a2916ee3cbcd03dc2b9921d0c72b44
+- Group: \["bob"\]
+
+| Evidence field | Value |
+| --- | --- |
+| count | 5 |
+| threshold | 5 |
+| window\_seconds | 1800 |
+| distinct | False |
+| matched\_windows | \[\{"count": 5, "distinct": false, "threshold": 5, "window\_seconds": 1800\}\] |
+| trigger.event\_type | ssh\_auth\_failure |
+| trigger.auth\_method | password |
+
+## 5. Audit log integrity
+
+| Field | Value |
+| --- | --- |
+| status | VALID |
+| record\_count | 21 |
+| final\_hash | 9e21397467ee4222614d283e6d22a45861322ee8835e0ea6c6a5e95eeb78ce8f |
+| coverage | normalized events and anomaly records only |
+| log | evidence/audit.jsonl |
+| checkpoint | references/checkpoint.json |
+
+The SHA-256 chain covers normalized access events and anomaly records. It does not prove that the original logs were authentic, nor does it independently authenticate this report. Keep a trusted checkpoint in a separate security domain; co-modification of a local chain and its checkpoint cannot be ruled out by hashing alone.
+
+## 6. Evidence files
+
+| File | Purpose |
+| --- | --- |
+| evidence/linux\_audit.tsv | Raw Linux TSV \(may be partial if the stage failed\) |
+| diagnostics/linux.txt | Linux process diagnostics |
+| evidence/docker\_001.json | Sanitized Docker inspect evidence; not a runtime attestation |
+| evidence/docker\_002.json | Sanitized Docker inspect evidence; not a runtime attestation |
+| evidence/events\_001\_ssh.jsonl | Per-input normalized events; partial if parser failed |
+| diagnostics/parse\_001.txt | Parser stderr and processing summary |
+| evidence/events\_002\_nginx.jsonl | Per-input normalized events; partial if parser failed |
+| diagnostics/parse\_002.txt | Parser stderr and processing summary |
+| evidence/events\_003\_api.jsonl | Per-input normalized events; partial if parser failed |
+| diagnostics/parse\_003.txt | Parser stderr and processing summary |
+| evidence/events.jsonl | Complete normalized access events in input order |
+| evidence/policy.json | Frozen policy overrides used by anomaly detector |
+| evidence/policy\_effective.json | Effective policy, including default thresholds |
+| evidence/anomalies.jsonl | Detector output; partial if stage failed |
+| diagnostics/anomaly.txt | Detector diagnostics |
+| evidence/audit.jsonl | SHA-256 chain of normalized events and anomalies |
+| references/checkpoint.json | Local reference; export/protect independently |
+| security\_report.json | Machine-readable report |
+| security\_report.md | Human-readable report |
+
+## 7. Limitations and handling
+
+- Read-only assessment: no SSH, firewall, account, capability or Docker configuration is changed.
+- Linux results describe only the execution environment and accessible namespaces. Missing tools, insufficient privileges and incomplete scans are UNKNOWN, not evidence of safety.
+- SSH global configuration and firewall candidate rules are not a complete effective-access analysis.
+- Docker reports inspect configuration only, including imported snapshots whose origin is not authenticated. It does not prove kernel enforcement, effective UID, actual networking or bind-source contents.
+- Demo log events and insecure Docker fixtures are synthetic. They are not evidence of an actual incident.
+- The parser retains normalized events, not original raw lines, HTTP query strings or request bodies. Original inputs are not altered or automatically copied.
+- Anomaly thresholds are heuristic and policy-dependent. NAT, proxies, clock precision and incomplete logs affect results.
+- Audit integrity covers normalized access events and anomaly records, not the Linux/Docker report itself. A checkpoint must be protected separately from the chain in real deployments.
+- Artifacts contain operational metadata. Keep the run directory private; the same UID/root can still alter or delete files.
+- Linux audit reflects the auditor environment, not a simulated vulnerable host.
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ python3 main.py verify \                                                                                                                                                                                                                
+  --log "$RUN_DIR/evidence/audit.jsonl" \
+  --checkpoint "$RUN_DIR/references/checkpoint.json"
+VALID Records=21 FinalHash=9e21397467ee4222614d283e6d22a45861322ee8835e0ea6c6a5e95eeb78ce8f
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ sed '$d' "$RUN_DIR/evidence/audit.jsonl" \                                                                                                                                                                                              
+  > "$RUN_DIR/evidence/tampered.jsonl"
+
+python3 main.py verify \
+  --log "$RUN_DIR/evidence/tampered.jsonl" \
+  --checkpoint "$RUN_DIR/references/checkpoint.json"
+VERIFY FAILED: Record count mismatch: expected 21, found 20
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ docker --version
+docker compose version
+docker info
+Docker version 28.5.2+dfsg4, build 9cc6dea35e9a963f281434761c656fba4ac43aed
+Docker Compose version 2.40.3-3
+Client:
+ Version:    28.5.2+dfsg4
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  0.29.1+ds1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  2.40.3-3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 0
+ Server Version: 28.5.2+dfsg4
+ Storage Driver: overlay2
+  Backing Filesystem: extfs
+  Supports d_type: true
+  Using metacopy: false
+  Native Overlay Diff: true
+  userxattr: false
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 
+ runc version: 1.3.6+ds1-1
+ init version: 
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.2.15+kali-amd64
+ Operating System: Kali GNU/Linux Rolling
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 6
+ Total Memory: 12.58GiB
+ Name: kali
+ ID: f8c9fcad-38ca-46d9-8d52-81aed248292a
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ docker pull python:3.12-slim-bookworm                                                                                                                                                                                                   
+docker build --pull=false --network=none -t cwaudit:local .
+3.12-slim-bookworm: Pulling from library/python
+4f533ded4139: Pull complete 
+1785b1e8cdee: Pull complete 
+8a8b5c01cd79: Pull complete 
+117e4cd71c27: Pull complete 
+Digest: sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+Status: Downloaded newer image for python:3.12-slim-bookworm
+docker.io/library/python:3.12-slim-bookworm
+[+] Building 1.6s (13/13) FINISHED                                                                                                                                                                                           docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                                                                                   0.0s
+ => => transferring dockerfile: 1.18kB                                                                                                                                                                                                 0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim-bookworm                                                                                                                                                           0.0s 
+ => [internal] load .dockerignore                                                                                                                                                                                                      0.0s 
+ => => transferring context: 482B                                                                                                                                                                                                      0.0s 
+ => [1/8] FROM docker.io/library/python:3.12-slim-bookworm                                                                                                                                                                             0.1s 
+ => [internal] load build context                                                                                                                                                                                                      0.1s
+ => => transferring context: 178.84kB                                                                                                                                                                                                  0.0s
+ => [2/8] WORKDIR /app                                                                                                                                                                                                                 0.5s
+ => [3/8] COPY secure_io.py log_parser.py anomaly_detector.py audit_log.py linux_audit.sh /app/                                                                                                                                        0.1s
+ => [4/8] COPY docker_audit.py report_generator.py main.py test_system.py /app/                                                                                                                                                        0.1s 
+ => [5/8] COPY samples/ssh.log samples/nginx.log samples/api.jsonl /app/samples/                                                                                                                                                       0.1s
+ => [6/8] COPY samples/docker/hardened.json samples/docker/misconfigured.json /app/samples/docker/                                                                                                                                     0.1s 
+ => [7/8] COPY policies/anomaly_policy.json /app/policies/                                                                                                                                                                             0.1s 
+ => [8/8] RUN chmod 0555 /app /app/samples /app/samples/docker /app/policies &&     chmod 0444 /app/*.py /app/linux_audit.sh /app/samples/*.log       /app/samples/*.jsonl /app/samples/docker/*.json /app/policies/*.json             0.2s 
+ => exporting to image                                                                                                                                                                                                                 0.2s
+ => => exporting layers                                                                                                                                                                                                                0.1s
+ => => writing image sha256:c7561063b50ccdc132141fef3f8552d7e4a0de0fa8acc1f026f694809fe7b9c3                                                                                                                                           0.0s 
+ => => naming to docker.io/library/cwaudit:local                                                                                                                                                                                     0.0s 
+                                                                                                                                                                                                                                            
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ bash demo.sh                                                                                                                                                                                                                            
+DEMO_DIR=/home/cyberworm/Desktop/cwaudit/cwaudit-demo.qdZnS2JZ
+[+] Creating 2/2
+ ✔ Container cwaudit-cwaudit-demo-qdzns2jz-target-1   Created                                                                                                                                                                                  0.1s 
+ ✔ Container cwaudit-cwaudit-demo-qdzns2jz-auditor-1  Created                                                                                                                                                                                  0.1s 
+[+] Running 1/1
+ ✔ Container cwaudit-cwaudit-demo-qdzns2jz-target-1  Started                                                                                                                                                                                   0.1s 
+Containers=2 CollectionErrors=0
+[+] Running 1/1
+ ✔ Container cwaudit-cwaudit-demo-qdzns2jz-auditor-1  Started                                                                                                                                                                                  0.1s 
+RUN_DIR=/output/run-c72hu68a
+STATUS=completed_with_limitations Audit=VALID Findings=131 Anomalies=7
+JSON=/output/run-c72hu68a/security_report.json
+Markdown=/output/run-c72hu68a/security_report.md
+[+] Running 2/2
+ ✔ Container cwaudit-cwaudit-demo-qdzns2jz-target-1   Removed                                                                                                                                                                                  0.1s 
+ ✔ Container cwaudit-cwaudit-demo-qdzns2jz-auditor-1  Removed                                                                                                                                                                                  0.0s 
+
+┌──(cyberworm㉿kali)-[~/Desktop/cwaudit]
+└─$ python3 test_system.py all docker-runtime                                                                                                                                                                                               
+test_api_duplicate_keys (__main__.ParserTests.test_api_duplicate_keys) ... ok
+test_api_validation (__main__.ParserTests.test_api_validation) ... ok
+test_identity_and_host_conflict (__main__.ParserTests.test_identity_and_host_conflict) ... ok
+test_nginx_query_privacy (__main__.ParserTests.test_nginx_query_privacy) ... ok
+test_ssh_iso_and_legacy (__main__.ParserTests.test_ssh_iso_and_legacy) ... ok
+test_unrelated_syslog_ignored (__main__.ParserTests.test_unrelated_syslog_ignored) ... ok
+test_blocked_network_priority (__main__.AnomalyTests.test_blocked_network_priority) ... ok
+test_brute_force_and_slow_window (__main__.AnomalyTests.test_brute_force_and_slow_window) ... ok
+test_changed_event_id_rejected (__main__.AnomalyTests.test_changed_event_id_rejected) ... ok
+test_duplicate_and_host_isolation (__main__.AnomalyTests.test_duplicate_and_host_isolation) ... ok
+test_http_indicators (__main__.AnomalyTests.test_http_indicators) ... ok
+test_independent_success_episodes (__main__.AnomalyTests.test_independent_success_episodes) ... ok
+test_invalid_policy (__main__.AnomalyTests.test_invalid_policy) ... ok
+test_normal_traffic (__main__.AnomalyTests.test_normal_traffic) ... ok
+test_interrupted_write_is_not_sealed_success (__main__.SecureIOTests.test_interrupted_write_is_not_sealed_success) ... ok
+test_policy_rejects_writable_file (__main__.SecureIOTests.test_policy_rejects_writable_file) ... ok
+test_private_output_and_exclusive_creation (__main__.SecureIOTests.test_private_output_and_exclusive_creation) ... ok
+test_strict_json (__main__.SecureIOTests.test_strict_json) ... ok
+test_symlink_refusal (__main__.SecureIOTests.test_symlink_refusal) ... ok
+test_deleted_tail_and_reordered (__main__.AuditTests.test_deleted_tail_and_reordered) ... ok
+test_empty_snapshot_and_missing_reference (__main__.AuditTests.test_empty_snapshot_and_missing_reference) ... ok
+test_existing_output_not_overwritten (__main__.AuditTests.test_existing_output_not_overwritten) ... ok
+test_integrity_and_count (__main__.AuditTests.test_integrity_and_count) ... ok
+test_modified_payload (__main__.AuditTests.test_modified_payload) ... ok
+test_recomputed_chain_rejected_by_original_checkpoint (__main__.AuditTests.test_recomputed_chain_rejected_by_original_checkpoint) ... ok
+test_ancestor_sensitive_bind_mount (__main__.DockerTests.test_ancestor_sensitive_bind_mount) ... ok
+test_bad_entry_does_not_discard_good_inspect (__main__.DockerTests.test_bad_entry_does_not_discard_good_inspect) ... ok
+test_hardened_fixture (__main__.DockerTests.test_hardened_fixture) ... ok
+test_invalid_snapshot_and_remote_path (__main__.DockerTests.test_invalid_snapshot_and_remote_path) ... ok
+test_local_collection_uses_read_only_inspect (__main__.DockerTests.test_local_collection_uses_read_only_inspect) ... ok
+test_misconfigured_fixture (__main__.DockerTests.test_misconfigured_fixture) ... ok
+test_missing_metadata_is_unknown (__main__.DockerTests.test_missing_metadata_is_unknown) ... ok
+test_sanitization_and_partial_collection (__main__.DockerTests.test_sanitization_and_partial_collection) ... ok
+test_bash_syntax (__main__.LinuxTests.test_bash_syntax) ... ok
+test_live_read_only_audit_and_suid_inventory (__main__.LinuxTests.test_live_read_only_audit_and_suid_inventory) ... ok
+test_suid_policy_symlink_rejected (__main__.LinuxTests.test_suid_policy_symlink_rejected) ... ok
+test_tsv_partial_lines_visible (__main__.LinuxTests.test_tsv_partial_lines_visible) ... ok
+test_failure_is_not_operational_failure (__main__.ReportTests.test_failure_is_not_operational_failure) ... ok
+test_json_markdown_consistency (__main__.ReportTests.test_json_markdown_consistency) ... ok
+test_report_no_overwrite (__main__.ReportTests.test_report_no_overwrite) ... ok
+test_docker_invalid_input_does_not_mask_log_audit (__main__.IntegrationTests.test_docker_invalid_input_does_not_mask_log_audit) ... ok
+test_duplicates_retained_but_not_double_counted (__main__.IntegrationTests.test_duplicates_retained_but_not_double_counted) ... ok
+test_findings_exit_code_is_optional (__main__.IntegrationTests.test_findings_exit_code_is_optional) ... ok
+test_full_demo_pipeline (__main__.IntegrationTests.test_full_demo_pipeline) ... ok
+test_invalid_policy_blocks_chain (__main__.IntegrationTests.test_invalid_policy_blocks_chain) ... ok
+test_manifest_preserves_host_and_capture (__main__.IntegrationTests.test_manifest_preserves_host_and_capture) ... ok
+test_parser_failure_preserves_partial_and_blocks_chain (__main__.IntegrationTests.test_parser_failure_preserves_partial_and_blocks_chain) ... ok
+test_stdin_supported (__main__.IntegrationTests.test_stdin_supported) ... ok
+test_static_compose_policy (__main__.ComposeTests.test_static_compose_policy) ... ok
+test_real_compose_demo (__main__.DockerRuntimeTests.test_real_compose_demo)
+Run the real isolated demo only if a local engine and image already exist. ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 5.492s
+
+OK
+
+

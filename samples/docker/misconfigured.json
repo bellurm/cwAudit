@@ -1,0 +1,66 @@
+[
+  {
+    "Id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "Name": "/synthetic-misconfigured",
+    "Config": {
+      "User": ""
+    },
+    "HostConfig": {
+      "Privileged": true,
+      "CapAdd": [
+        "SYS_ADMIN"
+      ],
+      "CapDrop": null,
+      "SecurityOpt": [
+        "seccomp=unconfined"
+      ],
+      "ReadonlyRootfs": false,
+      "NetworkMode": "host",
+      "PidMode": "host",
+      "IpcMode": "host",
+      "UTSMode": "host",
+      "UsernsMode": "host",
+      "CgroupnsMode": "host",
+      "Binds": [
+        "/var/run/docker.sock:/var/run/docker.sock:ro"
+      ],
+      "Mounts": null,
+      "PortBindings": {
+        "8080/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8080"
+          }
+        ]
+      },
+      "PublishAllPorts": true,
+      "Devices": [],
+      "DeviceRequests": null,
+      "DeviceCgroupRules": null,
+      "Memory": 0,
+      "NanoCpus": 0,
+      "CpuQuota": 0,
+      "CpuPeriod": 0,
+      "CpusetCpus": "",
+      "PidsLimit": 0,
+      "OomKillDisable": true
+    },
+    "State": {
+      "Running": false,
+      "Status": "created"
+    },
+    "AppArmorProfile": "unconfined",
+    "ProcessLabel": "",
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/var/run/docker.sock",
+        "Destination": "/var/run/docker.sock",
+        "RW": false
+      }
+    ],
+    "NetworkSettings": {
+      "Ports": {}
+    }
+  }
+]
